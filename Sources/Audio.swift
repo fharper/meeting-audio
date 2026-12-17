@@ -29,9 +29,14 @@ struct OutputDevice {
 
 // Name of the meeting app recording from a mic right now, if any
 func meetingAppUsingMic(_ apps: [MeetingApp]) -> String? {
-    for process in objectIDs(systemObject, kAudioHardwarePropertyProcessObjectList) where uint32(process, kAudioProcessPropertyIsRunningInput) == 1 {
-        guard let path = executablePath(pid_t(bitPattern: uint32(process, kAudioProcessPropertyPID))) else { continue }
-        if let app = apps.first(where: { $0.on && path.hasPrefix($0.path + "/") }) { return app.name }
+    for process in objectIDs(systemObject, kAudioHardwarePropertyProcessObjectList)
+    where uint32(process, kAudioProcessPropertyIsRunningInput) == 1 {
+        guard
+            let path = executablePath(pid_t(bitPattern: uint32(process, kAudioProcessPropertyPID)))
+        else { continue }
+        if let app = apps.first(where: { $0.on && path.hasPrefix($0.path + "/") }) {
+            return app.name
+        }
     }
     return nil
 }
@@ -47,7 +52,9 @@ func outputDevices() -> [OutputDevice] {
         var streams = address(kAudioDevicePropertyStreams, scope: kAudioObjectPropertyScopeOutput)
         var size: UInt32 = 0
         AudioObjectGetPropertyDataSize(id, &streams, 0, nil, &size)
-        guard size > 0, let deviceUID = uid(of: id), let deviceName = name(of: id) else { return nil }
+        guard size > 0, let deviceUID = uid(of: id), let deviceName = name(of: id) else {
+            return nil
+        }
         return OutputDevice(id: id, uid: deviceUID, name: deviceName)
     }
 }
@@ -59,7 +66,8 @@ func defaultOutput() -> AudioObjectID {
 func setDefaultOutput(_ device: AudioObjectID) {
     var property = address(kAudioHardwarePropertyDefaultOutputDevice)
     var value = device
-    let status = AudioObjectSetPropertyData(systemObject, &property, 0, nil, UInt32(MemoryLayout<AudioObjectID>.size), &value)
+    let status = AudioObjectSetPropertyData(
+        systemObject, &property, 0, nil, UInt32(MemoryLayout<AudioObjectID>.size), &value)
     if status != noErr { note("Could not switch the output (error \(status))") }
 }
 
@@ -70,7 +78,8 @@ func deviceID(uid: String) -> AudioObjectID? {
 
 // Public, so the log shows device and app names instead of <private>
 func note(_ message: String) {
-    Logger(subsystem: "com.fharper.meetingaudio", category: "app").notice("\(message, privacy: .public)")
+    Logger(subsystem: "com.fharper.meetingaudio", category: "app").notice(
+        "\(message, privacy: .public)")
 }
 
 func uid(of device: AudioObjectID) -> String? { string(device, kAudioDevicePropertyDeviceUID) }
@@ -79,16 +88,25 @@ func name(of device: AudioObjectID) -> String? { string(device, kAudioObjectProp
 
 // CoreAudio plumbing
 
-func address(_ selector: AudioObjectPropertySelector, scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal) -> AudioObjectPropertyAddress {
-    AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: kAudioObjectPropertyElementMain)
+func address(
+    _ selector: AudioObjectPropertySelector,
+    scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal
+) -> AudioObjectPropertyAddress {
+    AudioObjectPropertyAddress(
+        mSelector: selector, mScope: scope, mElement: kAudioObjectPropertyElementMain)
 }
 
-func objectIDs(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector) -> [AudioObjectID] {
+func objectIDs(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector) -> [AudioObjectID]
+{
     var property = address(selector)
     var size: UInt32 = 0
-    guard AudioObjectGetPropertyDataSize(object, &property, 0, nil, &size) == noErr else { return [] }
+    guard AudioObjectGetPropertyDataSize(object, &property, 0, nil, &size) == noErr else {
+        return []
+    }
     var ids = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.size)
-    guard AudioObjectGetPropertyData(object, &property, 0, nil, &size, &ids) == noErr else { return [] }
+    guard AudioObjectGetPropertyData(object, &property, 0, nil, &size, &ids) == noErr else {
+        return []
+    }
     return ids
 }
 
@@ -104,6 +122,7 @@ func string(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector) ->
     var property = address(selector)
     var value: Unmanaged<CFString>?
     var size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
-    guard AudioObjectGetPropertyData(object, &property, 0, nil, &size, &value) == noErr, let value else { return nil }
+    guard AudioObjectGetPropertyData(object, &property, 0, nil, &size, &value) == noErr, let value
+    else { return nil }
     return value.takeRetainedValue() as String
 }
