@@ -1,32 +1,71 @@
-# repository-template
+# Meeting Audio
 
-The starting point for my new repositories: community files, issue templates, Dependabot, and GitHub Actions that check the code, docs and configuration using the shared configurations in [fharper/gh-configs](https://github.com/fharper/gh-configs).
+A macOS menu bar app that switches the sound output to your meeting device when a meeting starts, and back to the previous output when it ends.
 
-## After creating a repository from it
+## Heads-up
 
-1. Delete the workflows the project doesn't need (see below).
-2. Replace the [license](LICENSE) if the project needs a different one.
-3. If you keep `update-license.yml`, turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. It's off by default and settings aren't copied from a template.
-4. Upload a social preview in **Settings → General → Social preview → Edit**: a PNG, JPG or GIF under 1 MB, ideally 1280×640. It's a setting, so it isn't copied from a template.
-5. Replace this README.
+I didn't write this code, and I haven't reviewed it. It was written entirely by an AI coding agent, to solve one very specific problem in my own setup. It works for me, but that's the only guarantee I can give, so read it before you run it.
 
-## Workflows
+I'm sharing it because it might be useful to someone else, and putting useful things online is still something I care about.
 
-These fail with a message naming the file to delete when the project has none of what they check:
+Since it's built around my own needs, I may not merge pull requests, especially ones that take it in a different direction. Suggestions and issues are still welcome: if something is broken or there's a better way to do it, I'd like to know. And if you need it to work differently, fork it and make it yours.
 
-| Workflow | Checks | Delete when the project has no… |
-| --- | --- | --- |
-| `check-cpp.yml` | C++ with cppcheck, and clang-format when there's a `.clang-format` | C++ (also delete `.tools/cppcheck/` and `.tools/clang-format/`, and their lines in the `pip` entry of `.github/dependabot.yml`) |
-| `check-css.yml` | CSS with stylelint | CSS (also delete `.tools/stylelint/`) |
-| `check-docker.yml` | Dockerfile with hadolint | Dockerfile (also delete `.tools/hadolint/` and its line in the `docker` entry of `.github/dependabot.yml`) |
-| `check-homebrew.yml` | Homebrew casks and formulae with `brew test-bot`, which also installs and uninstalls every cask | Homebrew casks or formulae |
-| `check-json.yml` | JSON syntax | JSON |
-| `check-nodejs.yml` | JavaScript with ESLint and neostandard | `package.json` (also delete `.tools/eslint/`) |
-| `check-shell.yml` | `sh`, `bash`, `dash` and `ksh` scripts with ShellCheck | shell scripts other than zsh (also delete `.tools/shellcheck/` and its line in the `pip` entry of `.github/dependabot.yml`) |
-| `check-svg.yml` | SVG files against SVG 1.1, which needs the XML declaration and SVG 1.1 DOCTYPE | SVG |
-| `check-swift.yml` | Swift with swift-format | Swift (also delete `.tools/swift-format/` and its line in the `docker` entry of `.github/dependabot.yml`) |
-| `check-terraform.yml` | Terraform with TFLint | Terraform |
-| `check-zsh.yml` | zsh scripts with `zsh -n` and ZShellCheck | zsh scripts (also delete `.tools/zshellcheck/` and its line in the `gomod` entry of `.github/dependabot.yml`) |
-| `update-license.yml` | Copyright year in the license | Year in its license |
+## How it works
 
-The other workflows apply to every repository: commit messages, signed commits, tag names (semantic versioning, like `1.2.0`), issue labels and assignment, Markdown, links, spelling and style, YAML, GitHub Actions and GitHub configuration.
+A meeting starts when one of the meeting apps (Zoom, Brave, Chrome, Riverside and Riverside Studio to start with) starts recording from a mic, and ends once the mic has been closed for 3 seconds. Any process inside the app counts, so browser helper processes are covered. In a browser, any tab using the mic counts.
+
+- If the meeting device isn't connected when the meeting starts, nothing changes. If it connects during the meeting, the output switches then.
+- If you pick another output by hand during the meeting, it's left alone at the end.
+- Quitting during a meeting puts the previous output back.
+
+## Requirements
+
+- A Mac with Apple silicon, on macOS 14.2 or later
+- Xcode Command Line Tools (`xcode-select --install`), for `swiftc` and `codesign`
+
+## Build
+
+```sh
+git clone https://github.com/fharper/meeting-audio.git
+cd meeting-audio
+./build.sh
+```
+
+The result is `MeetingAudio.app`. It's signed with the first code signing identity in your keychain, or ad-hoc if you have none.
+
+The app icon is `AppIcon.icns`, drawn by `make-icon.swift`. To redraw it, run `swift make-icon.swift` in this folder, then build again.
+
+## Install
+
+Quit Meeting Audio if it's running, then move the new build to Applications and open it:
+
+```sh
+pkill -x MeetingAudio
+rm -rf /Applications/MeetingAudio.app
+mv MeetingAudio.app /Applications/
+open /Applications/MeetingAudio.app
+```
+
+Click the headphones icon in the menu bar and pick your meeting device under **Meeting Audio**. Until you do, it doesn't switch anything.
+
+## Menu
+
+The headphones icon is full white during a meeting, dimmed the rest of the time, and dimmed with a slash while paused.
+
+- Status: waiting, which app is using the mic, or paused
+- Meeting Audio: the device to switch to
+- Meeting Apps: click an app to turn it on or off, or Add App… to add another one
+- Pause
+- Notify When Switching: a notification each time the output switches, on by default
+- Open at Login
+- Quit
+
+Both lists are sorted A to Z.
+
+## Logs
+
+What it did over the last day:
+
+```sh
+/usr/bin/log show --last 1d --style compact --predicate 'subsystem == "com.fharper.meetingaudio"'
+```
