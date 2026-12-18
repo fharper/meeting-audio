@@ -50,6 +50,8 @@ Click the headphones icon in the menu bar and pick your meeting device under **M
 
 ## Menu
 
+<img src="media/menu.png" width="303" alt="The Meeting Audio menu: a status line, the Meeting Audio and Meeting Apps submenus, Pause, Notify When Switching, Open at Login and Quit">
+
 The headphones icon is full white during a meeting, dimmed the rest of the time, and dimmed with a slash while paused.
 
 - Status: waiting, which app is using the mic, or paused
