@@ -20,10 +20,21 @@ A meeting starts when one of the meeting apps (Zoom, Brave, Chrome, Riverside an
 
 ## Requirements
 
-- A Mac with Apple silicon, on macOS 14.2 or later
-- Xcode Command Line Tools (`xcode-select --install`), for `swiftc` and `codesign`
+A Mac with Apple silicon, on macOS 14.2 or later.
+
+## Install
+
+```sh
+brew install fharper/tap/meeting-audio
+```
+
+Meeting Audio isn't notarized, so macOS blocks its first launch. To allow it, open System Settings > Privacy & Security and click Open Anyway.
+
+Click the headphones icon in the menu bar and pick your meeting device under **Meeting Audio**. Until you do, it doesn't switch anything.
 
 ## Build
+
+Building needs the Xcode Command Line Tools (`xcode-select --install`), for `swiftc` and `codesign`.
 
 ```sh
 git clone https://github.com/fharper/meeting-audio.git
@@ -35,9 +46,7 @@ The result is `MeetingAudio.app`. It's signed with the first code signing identi
 
 The app icon is `AppIcon.icns`, drawn by `make-icon.swift`. To redraw it, run `swift make-icon.swift` in this folder, then build again.
 
-## Install
-
-Quit Meeting Audio if it's running, then move the new build to Applications and open it:
+To use your build, quit Meeting Audio if it's running, then move the build to Applications and open it:
 
 ```sh
 pkill -x MeetingAudio
@@ -45,8 +54,6 @@ rm -rf /Applications/MeetingAudio.app
 mv MeetingAudio.app /Applications/
 open /Applications/MeetingAudio.app
 ```
-
-Click the headphones icon in the menu bar and pick your meeting device under **Meeting Audio**. Until you do, it doesn't switch anything.
 
 ## Menu
 
