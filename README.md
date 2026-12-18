@@ -54,7 +54,7 @@ Click the headphones icon in the menu bar and pick your meeting device under **M
 
 The headphones icon is full white during a meeting, dimmed the rest of the time, and dimmed with a slash while paused.
 
-- Status: waiting, which app is using the mic, or paused
+- Status: waiting, which app is using the mic, paused, or a reminder to pick your meeting device
 - Meeting Audio: the device to switch to
 - Meeting Apps: click an app to turn it on or off, or Add App… to add another one
 - Pause
