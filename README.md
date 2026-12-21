@@ -25,6 +25,7 @@ A Mac with Apple silicon, on macOS 14.2 or later.
 ## Install
 
 ```sh
+brew trust --cask fharper/tap/meeting-audio
 brew install fharper/tap/meeting-audio
 ```
 
