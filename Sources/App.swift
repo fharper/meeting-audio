@@ -255,7 +255,7 @@ final class MeetingAudio: NSObject, NSApplicationDelegate, NSMenuDelegate,
         let panel = NSOpenPanel()
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
         panel.allowedContentTypes = [.application]
-        NSApp.activate()  // a menu bar app's panel opens behind other windows otherwise
+        NSApp.activate()  // a menubar app's panel opens behind other windows otherwise
         if panel.runModal() == .OK, let url = panel.url { addApp(url) }
     }
 

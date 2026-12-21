@@ -1,6 +1,6 @@
 # Meeting Audio
 
-A macOS menu bar app that switches the sound output to your meeting device when a meeting starts, and back to the previous output when it ends.
+A macOS menubar app that switches the sound output to your meeting device when a meeting starts, and back to the previous output when it ends.
 
 ## Heads-up
 
@@ -30,7 +30,7 @@ brew install fharper/tap/meeting-audio
 
 Meeting Audio isn't notarized, so macOS blocks its first launch. To allow it, open System Settings > Privacy & Security and click Open Anyway.
 
-Click the headphones icon in the menu bar and pick your meeting device under **Meeting Audio**. Until you do, it doesn't switch anything.
+Click the headphones icon in the menubar and pick your meeting device under **Meeting Audio**. Until you do, it doesn't switch anything.
 
 ## Build
 
