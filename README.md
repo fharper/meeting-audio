@@ -1,5 +1,7 @@
 # Meeting Audio
 
+![The Meeting Audio card, with the app's menu: a status line, the Meeting Audio and Meeting Apps submenus, Pause, Notify When Switching, Open at Login and Quit](media/social-preview.png)
+
 A macOS menubar app that switches the sound output to your meeting device when a meeting starts, and back to the previous output when it ends.
 
 ## Heads-up
@@ -57,8 +59,6 @@ open /Applications/MeetingAudio.app
 ```
 
 ## Menu
-
-<img src="media/menu.png" width="303" alt="The Meeting Audio menu: a status line, the Meeting Audio and Meeting Apps submenus, Pause, Notify When Switching, Open at Login and Quit">
 
 The headphones icon is full white during a meeting, dimmed the rest of the time, and dimmed with a slash while paused.
 
