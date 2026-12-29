@@ -45,13 +45,14 @@ cd meeting-audio
 ./build.sh
 ```
 
-The result is `MeetingAudio.app`. It's signed with the first code signing identity in your keychain, or ad-hoc if you have none.
+The result is `MeetingAudio.app`, as a test build named Meeting Audio Dev with its own bundle ID, so it never mixes its settings with an installed copy. To build the real app, run `./build.sh --release`. It's signed with the first code signing identity in your keychain, or ad-hoc if you have none.
 
 The app icon is `AppIcon.icns`, drawn by `make-icon.swift`. To redraw it, run `swift make-icon.swift` in this folder, then build again.
 
-To use your build, quit Meeting Audio if it's running, then move the build to Applications and open it:
+To use your build, build the real app, quit Meeting Audio if it's running, then move the build to Applications and open it:
 
 ```sh
+./build.sh --release
 pkill -x MeetingAudio
 rm -rf /Applications/MeetingAudio.app
 mv MeetingAudio.app /Applications/
